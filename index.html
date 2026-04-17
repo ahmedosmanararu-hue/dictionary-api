@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary App - Word Lookup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Dictionary App</h1>
+            <p class="subtitle">Search for word definitions, pronunciations, and synonyms</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section" aria-label="Word search">
+            <form id="searchForm" role="search">
+                <div class="search-wrapper">
+                    <label for="wordInput" class="visually-hidden">Enter a word to search</label>
+                    <input 
+                        type="text" 
+                        id="wordInput" 
+                        name="word" 
+                        placeholder="Enter a word (e.g., beautiful, happy, run)" 
+                        autocomplete="off"
+                        aria-label="Word to search for"
+                        required
+                    >
+                    <button type="submit" id="searchBtn" aria-label="Search word">
+                        🔍 Search
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading hidden" role="status" aria-live="polite">
+            <div class="spinner"></div>
+            <p>Fetching word data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error hidden" role="alert" aria-live="assertive"></div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden" aria-label="Word definition results">
+            
+            <!-- Word Header -->
+            <div class="word-header">
+                <div class="word-title">
+                    <h2 id="wordTitle">-</h2>
+                    <span id="pronunciation" class="pronunciation">-</span>
+                </div>
+                <button id="audioPlayBtn" class="audio-btn" disabled aria-label="Play pronunciation">
+                    🔊 Play Audio
+                </button>
+            </div>
+
+            <!-- Audio Element (hidden) -->
+            <audio id="audioPlayer" preload="none"></audio>
+
+            <!-- Definitions Section -->
+            <div class="definitions-section">
+                <h3>📖 Definitions</h3>
+                <div id="definitionsList" class="definitions-list">
+                    <p class="placeholder">No definitions yet</p>
+                </div>
+            </div>
+
+            <!-- Synonyms Section -->
+            <div class="synonyms-section">
+                <h3>🔄 Synonyms</h3>
+                <div id="synonymsList" class="synonyms-list">
+                    <p class="placeholder">No synonyms available</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Searches Section -->
+        <section class="recent-section" aria-label="Recent searches">
+            <h3>📜 Recent Searches</h3>
+            <div id="recentSearches" class="recent-searches">
+                <p class="placeholder">No recent searches</p>
+            </div>
+            <button id="clearRecentBtn" class="clear-btn hidden">Clear Recent Searches</button>
+        </section>
+
+        <footer>
+            <p>Powered by Free Dictionary API | Data provided by The Free Dictionary</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
